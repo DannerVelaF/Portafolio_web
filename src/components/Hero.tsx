@@ -3,12 +3,12 @@ import { Sparkle, ArrowDown } from "@phosphor-icons/react";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[calc(100dvh-64px)] max-w-6xl mx-auto px-6 flex flex-col justify-center py-12">
+    <section className="relative min-h-[calc(100dvh-64px)] max-w-6xl mx-auto px-4 sm:px-6 flex flex-col justify-center py-8 md:py-12">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
-        className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center"
+        className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center"
       >
         <div className="md:col-span-7 flex flex-col items-start space-y-6">
           <motion.div
@@ -25,11 +25,18 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-4xl md:text-6xl font-semibold tracking-tighter leading-none text-white"
+            className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tighter leading-none text-white"
           >
-            Diseño limpio. <br />
-            <span className="text-zinc-400">Código impecable.</span>
+            Danner Vela
           </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.35, duration: 0.5 }}
+            className="text-lg sm:text-xl text-zinc-400 font-medium tracking-tight"
+          >
+            Fullstack Developer
+          </motion.p>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -37,16 +44,16 @@ export default function Hero() {
             transition={{ delay: 0.4, duration: 0.6 }}
             className="text-base text-zinc-400 leading-relaxed max-w-[50ch]"
           >
-            Desarrollador fullstack especializado en construir soluciones
-            digitales completas — desde aplicaciones web hasta herramientas
-            móviles — con tecnologías como React, Laravel, Java y Python.
+            Construyo sistemas completos, frontend, backend y datos, con
+            React, Laravel, Java y Python. De la idea al despliegue, creo
+            soluciones web y móviles que resuelven problemas reales.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.6 }}
-            className="flex flex-row gap-4 pt-2"
+            className="flex flex-row flex-wrap gap-3 sm:gap-4 pt-2"
           >
             <a
               href="#contacto"
@@ -69,17 +76,17 @@ export default function Hero() {
           transition={{ delay: 0.4, duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
           className="md:col-span-5 relative"
         >
-          <div className="relative rounded-2xl border border-zinc-800 bg-zinc-900/30 p-6 backdrop-blur-md shadow-2xl overflow-hidden group">
+          <div className="relative rounded-2xl border border-zinc-800 bg-zinc-900/30 p-4 sm:p-6 backdrop-blur-md shadow-2xl overflow-hidden group">
             <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent" />
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-zinc-900/80">
+            <div className="flex items-center justify-between mb-3 sm:mb-4 pb-2 sm:pb-3 border-b border-zinc-900/80">
               <div className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded-full bg-zinc-800" />
-                <span className="w-3 h-3 rounded-full bg-zinc-800" />
-                <span className="w-3 h-3 rounded-full bg-zinc-800" />
+                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-zinc-800" />
+                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-zinc-800" />
+                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-zinc-800" />
               </div>
-              <div className="font-mono text-[10px] text-zinc-500 tracking-wider">INDEX.TSX</div>
+              <div className="font-mono text-[9px] sm:text-[10px] text-zinc-500 tracking-wider">INDEX.TSX</div>
             </div>
-            <pre className="font-mono text-xs text-zinc-400 overflow-x-auto space-y-1 select-none">
+            <pre className="font-mono text-[10px] sm:text-xs text-zinc-400 overflow-x-auto space-y-1 select-none">
               <code>
                 <span className="text-purple-400">const</span>{" "}
                 <span className="text-emerald-400">developer</span> = {"{"}
@@ -98,15 +105,15 @@ export default function Hero() {
               </code>
             </pre>
 
-            <div className="mt-6 pt-4 border-t border-zinc-900/80 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="relative flex h-2 w-2">
+            <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-zinc-900/80 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="relative flex h-2 w-2 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 </span>
-                <span className="text-[11px] font-mono text-zinc-400">Disponibilidad inmediata</span>
+                <span className="text-[10px] sm:text-[11px] font-mono text-zinc-400 truncate">Disponibilidad inmediata</span>
               </div>
-              <span className="text-[11px] font-mono text-zinc-500">LATAM / Remoto</span>
+              <span className="text-[10px] sm:text-[11px] font-mono text-zinc-500 shrink-0">LATAM / Remoto</span>
             </div>
           </div>
         </motion.div>
