@@ -53,10 +53,7 @@ const STACK_CATEGORIES = [
 
 export default function DevStack() {
   return (
-    <div className="relative overflow-hidden">
-      <div className="absolute top-20 -left-20 w-72 h-72 rounded-full bg-blue-500/10 blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-10 -right-20 w-96 h-96 rounded-full bg-emerald-500/10 blur-[120px] pointer-events-none" />
-      <section id="stack" className="relative max-w-6xl mx-auto px-6 py-24 scroll-mt-16">
+    <section id="stack" className="relative max-w-6xl mx-auto px-6 py-24 scroll-mt-16">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -110,7 +107,6 @@ export default function DevStack() {
           </motion.div>
         ))}
       </div>
-    </section>
-    </div>
+      </section>
   );
 }

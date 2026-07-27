@@ -3,10 +3,7 @@ import { User } from "@phosphor-icons/react";
 
 export default function About() {
   return (
-    <div className="relative overflow-hidden">
-      <div className="absolute top-10 right-0 w-80 h-80 rounded-full bg-violet-500/10 blur-[110px] pointer-events-none" />
-      <div className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-fuchsia-500/10 blur-[90px] pointer-events-none" />
-      <section id="sobre-mi" className="relative max-w-6xl mx-auto px-6 py-24 scroll-mt-16">
+    <section id="sobre-mi" className="relative max-w-6xl mx-auto px-6 py-24 scroll-mt-16">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -35,6 +32,5 @@ export default function About() {
         </div>
       </motion.div>
     </section>
-    </div>
   );
 }

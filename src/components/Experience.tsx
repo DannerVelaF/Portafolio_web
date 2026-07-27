@@ -21,9 +21,7 @@ const EXPERIENCES = [
 
 export default function Experience() {
   return (
-    <div className="relative overflow-hidden">
-      <div className="absolute top-10 right-0 w-72 h-72 rounded-full bg-emerald-500/10 blur-[100px] pointer-events-none" />
-      <section id="experiencia" className="relative border-t border-zinc-900 bg-zinc-950/20 py-24 scroll-mt-16">
+    <section id="experiencia" className="relative border-t border-zinc-900 bg-zinc-950/20 py-24 scroll-mt-16">
       <div className="max-w-6xl mx-auto px-6">
         <div className="max-w-3xl">
           <motion.div
@@ -77,6 +75,5 @@ export default function Experience() {
         </div>
       </div>
       </section>
-    </div>
   );
 }
