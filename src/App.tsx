@@ -10,11 +10,17 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ProjectModal from "./components/ProjectModal";
 import BackToTop from "./components/BackToTop";
+import LoadingScreen from "./components/LoadingScreen";
 import type { Project } from "./types";
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [cursor, setCursor] = useState({ x: -200, y: -200 });
+
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+    if (saved === "light") document.documentElement.classList.add("light");
+  }, []);
 
   useEffect(() => {
     const handleMouse = (e: MouseEvent) => {
@@ -25,7 +31,9 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-[100dvh] bg-zinc-950 text-zinc-100 overflow-x-hidden motion-safe:*:transition-all">
+    <>
+      <LoadingScreen />
+      <div className="relative min-h-[100dvh] overflow-x-hidden">
       <div
         className="fixed inset-0 pointer-events-none z-0 transition-[background] duration-300"
         style={{
@@ -50,5 +58,6 @@ export default function App() {
           onClose={() => setSelectedProject(null)}
         />
       </div>
+    </>
   );
 }

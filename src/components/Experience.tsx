@@ -21,7 +21,7 @@ const EXPERIENCES = [
 
 export default function Experience() {
   return (
-    <section id="experiencia" className="relative border-t border-zinc-900 bg-zinc-950/20 py-24 scroll-mt-16">
+    <section id="experiencia" className="relative py-24 scroll-mt-16">
       <div className="max-w-6xl mx-auto px-6">
         <div className="max-w-3xl">
           <motion.div
@@ -29,46 +29,63 @@ export default function Experience() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5 }}
+            className="mb-14"
           >
-            <h2 className="text-3xl md:text-4xl font-semibold text-white tracking-tight mb-2">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-1 h-6 bg-gradient-to-b from-emerald-400 to-emerald-600 rounded-full" />
+              <span className="text-xs font-mono text-emerald-400 tracking-widest uppercase">
+                Experiencia
+              </span>
+            </div>
+            <h2 className="section-heading mb-3">
               Trayectoria
             </h2>
-            <p className="text-zinc-400">
+            <p className="section-sub">
               Mi camino profesional diseñando y optimizando aplicaciones en la web.
             </p>
           </motion.div>
 
-          <div className="relative border-l border-zinc-800 pl-6 space-y-10 py-2 mt-12">
+          <div className="relative pl-9">
+            <div className="absolute left-[15px] top-0 bottom-0 w-px bg-gradient-to-b from-emerald-500/50 via-emerald-500/20 to-zinc-800" />
+
             {EXPERIENCES.map((exp, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ delay: i * 0.15, duration: 0.5 }}
-                className="relative group"
+                transition={{ delay: i * 0.15, duration: 0.4 }}
+                className="relative pb-10 last:pb-0"
               >
-                <div
-                  className={`absolute -left-[31px] top-1.5 w-2.5 h-2.5 rounded-full ring-4 ring-emerald-500/10 group-hover:scale-125 transition-transform ${
-                    exp.active
-                      ? "bg-emerald-500"
-                      : "bg-zinc-800 group-hover:bg-emerald-400"
-                  }`}
-                />
-                <span
-                  className={`font-mono text-xs font-semibold uppercase ${
+                <div className="absolute -left-9 top-1">
+                  <div className={`relative w-[15px] h-[15px] flex items-center justify-center`}>
+                    <div className={`w-[15px] h-[15px] rounded-full border-2 ${
+                      exp.active
+                        ? "border-emerald-500 bg-emerald-500"
+                        : "border-zinc-700 bg-zinc-900"
+                    }`} />
+                    {exp.active && (
+                      <span className="absolute inset-0 rounded-full bg-emerald-500 animate-ping opacity-30" />
+                    )}
+                  </div>
+                </div>
+
+                <div className="rounded-xl border surface-card p-5 md:p-6 transition-all duration-300">
+                  <span className={`font-mono text-xs font-semibold uppercase tracking-wider ${
                     exp.active ? "text-emerald-400" : "text-zinc-500"
-                  }`}
-                >
-                  {exp.period}
-                </span>
-                <h3 className="text-lg font-semibold text-white mt-1">
-                  {exp.title}
-                </h3>
-                <p className="text-zinc-400 text-sm mb-3">{exp.subtitle}</p>
-                <p className="text-zinc-400 text-sm leading-relaxed">
-                  {exp.description}
-                </p>
+                  }`}>
+                    {exp.period}
+                  </span>
+                  <h3 className="text-lg font-semibold text-white mt-1.5">
+                    {exp.title}
+                  </h3>
+                  <p className="text-sm text-zinc-500 mb-3">
+                    {exp.subtitle}
+                  </p>
+                  <p className="text-sm text-zinc-400 leading-relaxed">
+                    {exp.description}
+                  </p>
+                </div>
               </motion.div>
             ))}
           </div>

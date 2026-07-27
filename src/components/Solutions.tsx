@@ -107,7 +107,7 @@ function SolutionCard({ sol, i }: { sol: typeof SOLUTIONS[number]; i: number }) 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ delay: i * 0.1, duration: 0.4 }}
-      className={`group relative rounded-2xl border border-zinc-800/60 bg-zinc-900/20 hover:bg-zinc-900/40 transition-all duration-300 overflow-hidden flex flex-col ${
+      className={`group relative rounded-2xl border surface-card transition-all duration-300 overflow-hidden flex flex-col ${
         sol.featured ? "md:col-span-3" : ""
       }`}
     >

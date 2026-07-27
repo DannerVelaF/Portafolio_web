@@ -89,7 +89,7 @@ export default function DevStack() {
               className={`flex items-center gap-3 px-4 py-3 rounded-xl border text-sm font-medium text-left transition-all cursor-pointer ${
                 activeCategory === cat.id
                   ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-400"
-                  : "bg-zinc-900/20 border-zinc-900 text-zinc-400 hover:bg-zinc-900/40 hover:text-zinc-300"
+                  : "tab-inactive"
               }`}
             >
               <cat.icon className="w-5 h-5 shrink-0" />
@@ -106,7 +106,7 @@ export default function DevStack() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.25 }}
-              className="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-6 md:p-8 h-[520px]"
+              className="surface-card rounded-2xl border p-6 md:p-8 h-[520px]"
             >
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">

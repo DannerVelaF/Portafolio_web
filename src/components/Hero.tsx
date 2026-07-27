@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Sparkle, ArrowDown } from "@phosphor-icons/react";
+import { Sparkle, ArrowDown, GithubLogo, LinkedinLogo } from "@phosphor-icons/react";
 
 export default function Hero() {
   return (
@@ -44,7 +44,7 @@ export default function Hero() {
             transition={{ delay: 0.4, duration: 0.6 }}
             className="text-base text-zinc-400 leading-relaxed max-w-[50ch]"
           >
-            Construyo sistemas completos, frontend, backend y datos, con
+            Construyo sistemas completos — frontend, backend y datos — con
             React, Laravel, Java y Python. De la idea al despliegue, creo
             soluciones web y móviles que resuelven problemas reales.
           </motion.p>
@@ -53,7 +53,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.6 }}
-            className="flex flex-row flex-wrap gap-3 sm:gap-4 pt-2"
+            className="flex flex-row flex-wrap items-center gap-3 sm:gap-4 pt-2"
           >
             <a
               href="#contacto"
@@ -67,6 +67,24 @@ export default function Hero() {
             >
               Ver Proyectos
             </a>
+            <a
+              href="https://github.com/DannerVelaF"
+              target="_blank"
+              rel="noreferrer"
+              className="w-11 h-11 rounded-full border border-zinc-800 bg-zinc-900/40 hover:bg-zinc-900 hover:text-emerald-400 active:scale-95 text-zinc-400 transition-all flex items-center justify-center cursor-pointer"
+              aria-label="GitHub"
+            >
+              <GithubLogo className="w-5 h-5" />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/danner-alejandro-vela-fuentes-17a8b5242"
+              target="_blank"
+              rel="noreferrer"
+              className="w-11 h-11 rounded-full border border-zinc-800 bg-zinc-900/40 hover:bg-zinc-900 hover:text-emerald-400 active:scale-95 text-zinc-400 transition-all flex items-center justify-center cursor-pointer"
+              aria-label="LinkedIn"
+            >
+              <LinkedinLogo className="w-5 h-5" />
+            </a>
           </motion.div>
         </div>
 
@@ -76,7 +94,7 @@ export default function Hero() {
           transition={{ delay: 0.4, duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
           className="md:col-span-5 relative"
         >
-          <div className="relative rounded-2xl border border-zinc-800 bg-zinc-900/30 p-4 sm:p-6 backdrop-blur-md shadow-2xl overflow-hidden group">
+          <div className="code-window relative rounded-2xl border p-4 sm:p-6 backdrop-blur-md shadow-2xl overflow-hidden group">
             <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent" />
             <div className="flex items-center justify-between mb-3 sm:mb-4 pb-2 sm:pb-3 border-b border-zinc-900/80">
               <div className="flex items-center gap-1.5">
@@ -84,24 +102,29 @@ export default function Hero() {
                 <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-zinc-800" />
                 <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-zinc-800" />
               </div>
-              <div className="font-mono text-[9px] sm:text-[10px] text-zinc-500 tracking-wider">INDEX.TSX</div>
+              <div className="font-mono text-[9px] sm:text-[10px] text-zinc-500 tracking-wider">DANNER.DEV</div>
             </div>
-            <pre className="font-mono text-[10px] sm:text-xs text-zinc-400 overflow-x-auto space-y-1 select-none">
+            <pre className="font-mono text-[10px] sm:text-xs text-zinc-400 whitespace-pre-wrap select-none">
               <code>
                 <span className="text-purple-400">const</span>{" "}
                 <span className="text-emerald-400">developer</span> = {"{"}
                 <br />
                 &nbsp;&nbsp;name: <span className="text-amber-300">"Danner"</span>,<br />
-                &nbsp;&nbsp;role: <span className="text-amber-300">"Fullstack Web Dev"</span>,<br />
-                &nbsp;&nbsp;focus: [<span className="text-amber-300">"React"</span>,{" "}
-                <span className="text-amber-300">"TS"</span>,{" "}
-                <span className="text-amber-300">"Node"</span>],<br />
-                &nbsp;&nbsp;qualityFirst: <span className="text-emerald-500">true</span>
+                &nbsp;&nbsp;role: <span className="text-amber-300">"Fullstack Developer"</span>,<br />
+                &nbsp;&nbsp;stack: [<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span className="text-amber-300">"React"</span>,<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span className="text-amber-300">"Laravel"</span>,<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span className="text-amber-300">"Java"</span>,<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span className="text-amber-300">"Python"</span>,<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span className="text-amber-300">"Kotlin"</span>,<br />
+                &nbsp;&nbsp;],<br />
+                &nbsp;&nbsp;location: <span className="text-amber-300">"Perú"</span>,<br />
+                &nbsp;&nbsp;available: <span className="text-emerald-500">true</span>
                 <br />
                 {"}"};<br /><br />
-                <span className="text-zinc-600">// Monitoreando rendimiento...</span><br />
+                <span className="text-zinc-600">// Deploying solutions...</span><br />
                 <span className="text-blue-400">render</span>(
-                <span className="text-emerald-400">developer</span>.focus);
+                <span className="text-emerald-400">developer</span>.stack);
               </code>
             </pre>
 
