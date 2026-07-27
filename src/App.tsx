@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import DevStack from "./components/DevStack";
@@ -12,24 +12,39 @@ import type { Project } from "./types";
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [cursor, setCursor] = useState({ x: -200, y: -200 });
+
+  useEffect(() => {
+    const handleMouse = (e: MouseEvent) => {
+      setCursor({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener("mousemove", handleMouse);
+    return () => window.removeEventListener("mousemove", handleMouse);
+  }, []);
 
   return (
     <div className="relative min-h-[100dvh] bg-zinc-950 text-zinc-100 overflow-x-hidden motion-safe:*:transition-all">
+      <div
+        className="fixed inset-0 pointer-events-none z-0 transition-[background] duration-300"
+        style={{
+          background: `radial-gradient(600px at ${cursor.x}px ${cursor.y}px, rgba(5, 150, 105, 0.08), transparent 60%)`,
+        }}
+      />
       <div className="grain-bg" />
       <Header />
-      <main>
-        <Hero />
-        <About />
-        <DevStack />
-        <Projects onSelect={setSelectedProject} />
-        <Experience />
-        <Contact />
-      </main>
-      <Footer />
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
-    </div>
+        <main>
+          <Hero />
+          <About />
+          <DevStack />
+          <Projects onSelect={setSelectedProject} />
+          <Experience />
+          <Contact />
+        </main>
+        <Footer />
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      </div>
   );
 }

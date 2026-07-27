@@ -3,7 +3,10 @@ import { Sparkle, ArrowDown } from "@phosphor-icons/react";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[calc(100dvh-64px)] max-w-6xl mx-auto px-6 flex flex-col justify-center py-12">
+    <div className="relative overflow-hidden">
+      <div className="absolute -top-40 -right-20 w-96 h-96 rounded-full bg-emerald-500/10 blur-[120px] pointer-events-none" />
+      <div className="absolute -bottom-40 -left-20 w-80 h-80 rounded-full bg-teal-500/10 blur-[100px] pointer-events-none" />
+      <section className="relative min-h-[calc(100dvh-64px)] max-w-6xl mx-auto px-6 flex flex-col justify-center py-12">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
@@ -122,5 +125,6 @@ export default function Hero() {
         <ArrowDown className="w-4 h-4 animate-bounce" />
       </motion.div>
     </section>
+    </div>
   );
 }

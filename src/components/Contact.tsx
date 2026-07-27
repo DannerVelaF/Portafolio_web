@@ -32,7 +32,9 @@ export default function Contact() {
   };
 
   return (
-    <section id="contacto" className="max-w-3xl mx-auto px-6 py-24 scroll-mt-16">
+    <div className="relative overflow-hidden">
+      <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-emerald-500/10 blur-[120px] pointer-events-none" />
+      <section id="contacto" className="relative max-w-3xl mx-auto px-6 py-24 scroll-mt-16">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -174,5 +176,6 @@ export default function Contact() {
         </button>
       </div>
     </section>
+    </div>
   );
 }
