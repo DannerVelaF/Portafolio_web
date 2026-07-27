@@ -57,10 +57,11 @@ export default function Header() {
             href="/Portafolio_web/DannerVela_cv.pdf"
             target="_blank"
             rel="noreferrer"
-            className="text-zinc-500 hover:text-emerald-400 transition-colors"
+            className="px-3 py-1.5 rounded-full border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900 hover:border-emerald-500/50 text-zinc-300 hover:text-emerald-400 transition-all text-sm font-medium flex items-center gap-1.5"
             aria-label="Descargar CV"
           >
-            <FilePdf className="w-4 h-4" />
+            <FilePdf className="w-3.5 h-3.5" />
+            Descargar CV
           </a>
         </nav>
 
@@ -101,10 +102,9 @@ export default function Header() {
               target="_blank"
               rel="noreferrer"
               onClick={handleNavClick}
-              className="flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-900 hover:text-zinc-100 transition-all"
+              className="px-4 py-3 rounded-xl text-sm font-medium border border-zinc-800 bg-zinc-900/50 text-zinc-300 hover:bg-zinc-900 hover:border-emerald-500/50 hover:text-emerald-400 transition-all text-center"
             >
-              <FilePdf className="w-4 h-4" />
-              CV
+              Descargar CV
             </a>
           </nav>
         </>
