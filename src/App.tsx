@@ -3,6 +3,7 @@ import Header from "./components/Header";
 import Hero from "./components/Hero";
 import DevStack from "./components/DevStack";
 import About from "./components/About";
+import DownloadCV from "./components/DownloadCV";
 import Projects from "./components/Projects";
 import Experience from "./components/Experience";
 import Contact from "./components/Contact";
@@ -35,6 +36,7 @@ export default function App() {
         <main>
           <Hero />
           <About />
+          <DownloadCV />
           <DevStack />
           <Projects onSelect={setSelectedProject} />
           <Experience />
