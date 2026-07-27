@@ -2,12 +2,14 @@ import { useState, useEffect } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import DevStack from "./components/DevStack";
+import Solutions from "./components/Solutions";
 import About from "./components/About";
 import Projects from "./components/Projects";
 import Experience from "./components/Experience";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ProjectModal from "./components/ProjectModal";
+import BackToTop from "./components/BackToTop";
 import type { Project } from "./types";
 
 export default function App() {
@@ -36,11 +38,13 @@ export default function App() {
           <Hero />
           <About />
           <DevStack />
+          <Solutions />
           <Projects onSelect={setSelectedProject} />
           <Experience />
           <Contact />
         </main>
         <Footer />
+        <BackToTop />
         <ProjectModal
           project={selectedProject}
           onClose={() => setSelectedProject(null)}

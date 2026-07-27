@@ -61,10 +61,16 @@ export default function DevStack() {
         transition={{ duration: 0.5 }}
         className="mb-12"
       >
-        <h2 className="text-3xl md:text-4xl font-semibold text-white tracking-tight mb-3">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="w-1 h-6 bg-gradient-to-b from-emerald-400 to-emerald-600 rounded-full" />
+          <span className="text-xs font-mono text-emerald-400 tracking-widest uppercase">
+            Tecnologías
+          </span>
+        </div>
+        <h2 className="section-heading mb-3">
           Stack de Desarrollo
         </h2>
-        <p className="text-zinc-400 max-w-lg">
+        <p className="section-sub">
           Las herramientas que uso en el día a día para construir productos
           completos, desde la base de datos hasta el frontend.
         </p>

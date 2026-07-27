@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { List, X, FilePdf } from "@phosphor-icons/react";
 
 interface NavLink {
@@ -10,13 +10,18 @@ interface NavLink {
 const NAV_LINKS: NavLink[] = [
   { href: "#sobre-mi", label: "Sobre Mí" },
   { href: "#stack", label: "Stack" },
+  { href: "#soluciones", label: "Soluciones" },
   { href: "#proyectos", label: "Proyectos" },
   { href: "#experiencia", label: "Experiencia" },
   { href: "#contacto", label: "Contacto", variant: "cta" },
 ];
 
+const SECTION_IDS = ["sobre-mi", "stack", "soluciones", "proyectos", "experiencia", "contacto"];
+
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+  const observerRef = useRef<IntersectionObserver | null>(null);
 
   useEffect(() => {
     if (menuOpen) {
@@ -27,7 +32,30 @@ export default function Header() {
     return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
 
+  useEffect(() => {
+    observerRef.current = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+
+    const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+    sections.forEach((el) => observerRef.current?.observe(el!));
+
+    return () => observerRef.current?.disconnect();
+  }, []);
+
   const handleNavClick = () => setMenuOpen(false);
+
+  const isActive = (href: string) => {
+    const id = href.replace("#", "");
+    return activeSection === id ? "text-zinc-100" : "";
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-zinc-900 bg-zinc-950/80 backdrop-blur-md">
@@ -48,7 +76,11 @@ export default function Header() {
                 {link.label}
               </a>
             ) : (
-              <a key={link.href} href={link.href} className="hover:text-zinc-100 transition-colors">
+              <a
+                key={link.href}
+                href={link.href}
+                className={`hover:text-zinc-100 transition-colors ${isActive(link.href)}`}
+              >
                 {link.label}
               </a>
             )
