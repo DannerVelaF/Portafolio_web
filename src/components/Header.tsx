@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { List, X } from "@phosphor-icons/react";
+import { List, X, FilePdf } from "@phosphor-icons/react";
 
 interface NavLink {
   href: string;
@@ -53,6 +53,15 @@ export default function Header() {
               </a>
             )
           )}
+          <a
+            href="/Portafolio_web/DannerVela_cv.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="text-zinc-500 hover:text-emerald-400 transition-colors"
+            aria-label="Descargar CV"
+          >
+            <FilePdf className="w-4 h-4" />
+          </a>
         </nav>
 
         <button
@@ -87,6 +96,16 @@ export default function Header() {
                 {link.label}
               </a>
             ))}
+            <a
+              href="/Portafolio_web/DannerVela_cv.pdf"
+              target="_blank"
+              rel="noreferrer"
+              onClick={handleNavClick}
+              className="flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-900 hover:text-zinc-100 transition-all"
+            >
+              <FilePdf className="w-4 h-4" />
+              CV
+            </a>
           </nav>
         </>
       )}
