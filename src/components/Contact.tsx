@@ -10,6 +10,7 @@ export default function Contact() {
     message: "",
   });
   const [formStatus, setFormStatus] = useState<FormStatus>("idle");
+  const [errorMsg, setErrorMsg] = useState("");
   const [copiedText, setCopiedText] = useState(false);
 
   const handleCopyEmail = () => {
@@ -18,17 +19,33 @@ export default function Contact() {
     setTimeout(() => setCopiedText(false), 2000);
   };
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const FORMSPREE_ID = "xaqravnj";
+
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formState.name || !formState.email || !formState.message) {
+      setErrorMsg("Por favor completa todos los campos del formulario.");
       setFormStatus("error");
       return;
     }
     setFormStatus("loading");
-    setTimeout(() => {
-      setFormStatus("success");
-      setFormState({ name: "", email: "", message: "" });
-    }, 1500);
+    try {
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formState),
+      });
+      if (res.ok) {
+        setFormStatus("success");
+        setFormState({ name: "", email: "", message: "" });
+      } else {
+        setErrorMsg("Error al enviar. Intenta de nuevo más tarde.");
+        setFormStatus("error");
+      }
+    } catch {
+      setErrorMsg("Error de conexión. Verifica tu internet e intenta de nuevo.");
+      setFormStatus("error");
+    }
   };
 
   return (
@@ -138,7 +155,7 @@ export default function Contact() {
 
             {formStatus === "error" && (
               <p className="text-xs text-rose-400 font-mono">
-                Por favor completa todos los campos del formulario.
+                {errorMsg}
               </p>
             )}
 
