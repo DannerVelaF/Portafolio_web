@@ -83,7 +83,7 @@ export default function About() {
           {STATS.map((stat) => (
             <div
               key={stat.label}
-              className="surface-card rounded-xl border p-4 text-center"
+              className="rounded-xl border border-zinc-800/60 bg-zinc-900/20 p-4 text-center"
             >
               <span className="block text-2xl font-semibold text-emerald-400 font-mono">
                 {stat.value}

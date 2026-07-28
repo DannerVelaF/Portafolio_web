@@ -94,7 +94,7 @@ export default function Hero() {
           transition={{ delay: 0.4, duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
           className="md:col-span-5 relative"
         >
-          <div className="code-window relative rounded-2xl border p-4 sm:p-6 backdrop-blur-md shadow-2xl overflow-hidden group">
+          <div className="relative rounded-2xl border border-zinc-800 bg-zinc-900/30 p-4 sm:p-6 backdrop-blur-md shadow-2xl overflow-hidden group">
             <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent" />
             <div className="flex items-center justify-between mb-3 sm:mb-4 pb-2 sm:pb-3 border-b border-zinc-900/80">
               <div className="flex items-center gap-1.5">

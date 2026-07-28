@@ -71,7 +71,7 @@ export default function Contact() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-50px" }}
         transition={{ delay: 0.1, duration: 0.5 }}
-        className="surface-card border p-8 rounded-2xl backdrop-blur-md relative"
+        className="border border-zinc-900 bg-zinc-900/10 p-8 rounded-2xl backdrop-blur-md relative"
       >
         {formStatus === "success" ? (
           <motion.div
@@ -108,7 +108,7 @@ export default function Contact() {
                     setFormState({ ...formState, name: e.target.value })
                   }
                   placeholder="Tu nombre"
-                  className="input-field w-full rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-emerald-500/50 transition-all"
+                  className="w-full bg-zinc-950 border border-zinc-800 hover:border-zinc-700 focus:border-emerald-500 rounded-lg px-4 py-3 text-zinc-100 text-sm placeholder:text-zinc-600 focus:outline-none focus:ring-1 focus:ring-emerald-500/50 transition-all"
                   required
                 />
               </div>
@@ -127,7 +127,7 @@ export default function Contact() {
                     setFormState({ ...formState, email: e.target.value })
                   }
                   placeholder="tu@email.com"
-                  className="input-field w-full rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-emerald-500/50 transition-all"
+                  className="w-full bg-zinc-950 border border-zinc-800 hover:border-zinc-700 focus:border-emerald-500 rounded-lg px-4 py-3 text-zinc-100 text-sm placeholder:text-zinc-600 focus:outline-none focus:ring-1 focus:ring-emerald-500/50 transition-all"
                   required
                 />
               </div>
@@ -148,7 +148,7 @@ export default function Contact() {
                 }
                 placeholder="Hablemos de tu idea o propuesta..."
                 rows={4}
-                className="input-field w-full rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-emerald-500/50 transition-all resize-none"
+                className="w-full bg-zinc-950 border border-zinc-800 hover:border-zinc-700 focus:border-emerald-500 rounded-lg px-4 py-3 text-zinc-100 text-sm placeholder:text-zinc-600 focus:outline-none focus:ring-1 focus:ring-emerald-500/50 transition-all resize-none"
                 required
               />
             </div>

@@ -70,7 +70,7 @@ export default function Experience() {
                   </div>
                 </div>
 
-                <div className="rounded-xl border surface-card p-5 md:p-6 transition-all duration-300">
+                <div className="rounded-xl border border-zinc-800/60 bg-zinc-900/20 p-5 md:p-6 hover:bg-zinc-900/40 hover:border-zinc-700 transition-all duration-300">
                   <span className={`font-mono text-xs font-semibold uppercase tracking-wider ${
                     exp.active ? "text-emerald-400" : "text-zinc-500"
                   }`}>

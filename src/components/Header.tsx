@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { List, X, FilePdf, SunDim, MoonStars } from "@phosphor-icons/react";
+import { List, X, FilePdf } from "@phosphor-icons/react";
 
 interface NavLink {
   href: string;
@@ -21,7 +21,6 @@ const SECTION_IDS = ["sobre-mi", "stack", "soluciones", "proyectos", "experienci
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
-  const [isDark, setIsDark] = useState(true);
   const observerRef = useRef<IntersectionObserver | null>(null);
 
   useEffect(() => {
@@ -51,40 +50,28 @@ export default function Header() {
     return () => observerRef.current?.disconnect();
   }, []);
 
-  useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    if (saved === "light") setIsDark(false);
-  }, []);
-
-  const toggleTheme = () => {
-    const next = !isDark;
-    setIsDark(next);
-    document.documentElement.classList.toggle("light", !next);
-    localStorage.setItem("theme", next ? "dark" : "light");
-  };
-
   const handleNavClick = () => setMenuOpen(false);
 
   const isActive = (href: string) => {
     const id = href.replace("#", "");
-    return activeSection === id ? "nav-text-active" : "";
+    return activeSection === id ? "text-zinc-100" : "text-zinc-400";
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-zinc-950/80 backdrop-blur-md nav-blend">
+    <header className="sticky top-0 z-50 w-full border-b border-zinc-900 bg-zinc-950/80 backdrop-blur-md">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <a href="#" className="flex items-center gap-2 font-mono text-sm tracking-widest font-semibold group">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 group-hover:scale-125 transition-transform" />
           DANNER.DEV
         </a>
 
-        <nav className="hidden md:flex items-center gap-4 text-sm font-medium">
+        <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
           {NAV_LINKS.map((link) =>
             link.variant === "cta" ? (
               <a
                 key={link.href}
                 href={link.href}
-                className="nav-btn px-3 py-1.5 rounded-full border transition-all"
+                className="px-3 py-1.5 rounded-full border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900 hover:border-emerald-500/50 text-zinc-300 hover:text-emerald-400 transition-all"
               >
                 {link.label}
               </a>
@@ -92,7 +79,7 @@ export default function Header() {
               <a
                 key={link.href}
                 href={link.href}
-                className={`nav-text transition-colors ${isActive(link.href)}`}
+                className={`hover:text-zinc-100 transition-colors ${isActive(link.href)}`}
               >
                 {link.label}
               </a>
@@ -102,48 +89,32 @@ export default function Header() {
             href="/DannerVela_cv.pdf"
             target="_blank"
             rel="noreferrer"
-            className="nav-btn px-3 py-1.5 rounded-full border transition-all text-sm font-medium flex items-center gap-1.5"
+            className="px-3 py-1.5 rounded-full border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900 hover:border-emerald-500/50 text-zinc-300 hover:text-emerald-400 transition-all text-sm font-medium flex items-center gap-1.5"
             aria-label="Descargar CV"
           >
             <FilePdf className="w-3.5 h-3.5" />
             Descargar CV
           </a>
-          <button
-            onClick={toggleTheme}
-            className="nav-btn w-9 h-9 rounded-full border transition-all flex items-center justify-center cursor-pointer"
-            aria-label={isDark ? "Activar modo claro" : "Activar modo oscuro"}
-          >
-            {isDark ? <SunDim className="w-4 h-4" /> : <MoonStars className="w-4 h-4" />}
-          </button>
         </nav>
 
-        <div className="md:hidden flex items-center gap-2">
-          <button
-            onClick={toggleTheme}
-            className="w-9 h-9 rounded-lg border border-zinc-800 bg-zinc-900/50 text-zinc-300 hover:text-emerald-400 transition-all flex items-center justify-center cursor-pointer"
-            aria-label={isDark ? "Activar modo claro" : "Activar modo oscuro"}
-          >
-            {isDark ? <SunDim className="w-4 h-4" /> : <MoonStars className="w-4 h-4" />}
-          </button>
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="flex items-center justify-center w-9 h-9 rounded-lg border border-zinc-800 bg-zinc-900/50 text-zinc-300 hover:text-emerald-400 transition-colors cursor-pointer"
-            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? <X className="w-5 h-5" /> : <List className="w-5 h-5" />}
-          </button>
-        </div>
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="md:hidden flex items-center justify-center w-10 h-10 rounded-lg border border-zinc-800 bg-zinc-900/50 text-zinc-300 hover:text-emerald-400 transition-colors cursor-pointer"
+          aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? <X className="w-5 h-5" /> : <List className="w-5 h-5" />}
+        </button>
       </div>
 
       {menuOpen && (
         <>
           <div
-            className="fixed inset-0 overlay-blend backdrop-blur-sm md:hidden z-40"
+            className="fixed inset-0 bg-zinc-950/60 backdrop-blur-sm md:hidden z-40"
             onClick={handleNavClick}
             aria-hidden="true"
           />
-          <nav className="absolute top-16 left-0 w-full border-b nav-blend-mobile backdrop-blur-md md:hidden z-50 px-6 pb-6 pt-4 flex flex-col gap-3">
+          <nav className="absolute top-16 left-0 w-full border-b border-zinc-900 bg-zinc-950/95 backdrop-blur-md md:hidden z-50 px-6 pb-6 pt-4 flex flex-col gap-3">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -152,7 +123,7 @@ export default function Header() {
                 className={`px-4 py-3 rounded-xl text-sm font-medium transition-all ${
                   link.variant === "cta"
                     ? "bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-center"
-                    : "nav-text hover:bg-zinc-900 hover:text-zinc-100"
+                    : "text-zinc-300 hover:bg-zinc-900 hover:text-zinc-100"
                 }`}
               >
                 {link.label}
@@ -163,7 +134,7 @@ export default function Header() {
               target="_blank"
               rel="noreferrer"
               onClick={handleNavClick}
-              className="nav-btn px-4 py-3 rounded-xl border transition-all text-sm font-medium text-center"
+              className="px-4 py-3 rounded-xl text-sm font-medium border border-zinc-800 bg-zinc-900/50 text-zinc-300 hover:bg-zinc-900 hover:border-emerald-500/50 hover:text-emerald-400 transition-all text-center"
             >
               Descargar CV
             </a>

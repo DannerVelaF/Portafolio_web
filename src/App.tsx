@@ -18,11 +18,6 @@ export default function App() {
   const [cursor, setCursor] = useState({ x: -200, y: -200 });
 
   useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    if (saved === "light") document.documentElement.classList.add("light");
-  }, []);
-
-  useEffect(() => {
     const handleMouse = (e: MouseEvent) => {
       setCursor({ x: e.clientX, y: e.clientY });
     };
@@ -33,7 +28,7 @@ export default function App() {
   return (
     <>
       <LoadingScreen />
-      <div className="relative min-h-[100dvh] overflow-x-hidden">
+      <div className="relative min-h-[100dvh] bg-zinc-950 text-zinc-100 overflow-x-hidden">
       <div
         className="fixed inset-0 pointer-events-none z-0 transition-[background] duration-300"
         style={{
