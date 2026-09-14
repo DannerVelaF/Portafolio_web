@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+  --font-mono: "DM Mono", monospace;
 }
 
 @layer base {
@@ -9,30 +9,33 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-zinc-950 text-zinc-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-300;
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    @apply antialiased selection:bg-[#c7d9cb] selection:text-[#18352a];
+    background: #f4f1e9;
+    color: #193126;
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
   }
 }
 
 .section-heading {
-  @apply text-3xl md:text-4xl font-semibold text-white tracking-tight;
+  font-family: "Playfair Display", Georgia, serif;
+  @apply text-4xl md:text-5xl font-semibold tracking-tight text-[#193126];
 }
 .section-sub {
-  @apply text-zinc-400 max-w-lg;
+  @apply max-w-lg text-[#607066];
 }
 
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: #eee9de;
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #9bad9d;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: #426b56;
 }
 
 .grain-bg {
@@ -41,9 +44,15 @@
   width: 200%;
   height: 200%;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0%200%20200%20200'%20xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter%20id='noiseFilter'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.65'%20numOctaves='3'%20stitchTiles='stitch'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  opacity: 0.015;
+  opacity: 0.035;
   pointer-events: none;
   z-index: 9999;
+}
+
+.font-display { font-family: "Playfair Display", Georgia, serif; }
+.paper-grid {
+  background-image: linear-gradient(rgba(34, 71, 52, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(34, 71, 52, .06) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 @media (prefers-reduced-motion: reduce) {

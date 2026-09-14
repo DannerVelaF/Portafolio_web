@@ -1,95 +1,12 @@
 import { motion } from "motion/react";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { PROJECTS_DATA } from "../data/projects";
+import ProjectVisual from "./ProjectVisual";
 import type { Project } from "../types";
 
-interface Props {
-  onSelect: (project: Project) => void;
+interface Props { onSelect: (project: Project) => void; }
+function Group({ professional, onSelect }: { professional: boolean; onSelect: Props["onSelect"] }) {
+  const work = PROJECTS_DATA.filter((p) => p.kind === (professional ? "professional" : "personal"));
+  return <div className="mb-20"><div className="mb-8 flex items-end justify-between border-b border-[#193126]/15 pb-4"><div><p className="mb-2 font-mono text-[10px] uppercase tracking-[.18em] text-[#547763]">{professional ? "01 / Casos de estudio" : "02 / Selección independiente"}</p><h3 className="font-display text-3xl text-[#193126]">{professional ? "Trabajo profesional" : "Proyectos personales"}</h3></div><p className="hidden max-w-xs text-right text-sm leading-relaxed text-[#607066] md:block">{professional ? "Sistemas diseñados para mejorar operaciones y dar estructura a procesos reales." : "Productos y análisis creados para explorar ideas, datos y experiencias digitales."}</p></div><div className="grid gap-6 md:grid-cols-2">{work.map((project, i) => <motion.button key={project.id} type="button" onClick={() => onSelect(project)} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .08 }} className={`${project.gridSpan} group overflow-hidden border border-[#193126]/15 bg-[#f8f5ee] text-left shadow-[0_12px_35px_rgba(25,49,38,.05)] transition-all hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(25,49,38,.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#426b56]`}><ProjectVisual project={project} /><div className="p-6 md:p-7"><div className="mb-4 flex justify-between gap-4"><p className="font-mono text-[10px] uppercase tracking-wider text-[#547763]">{project.category}</p><ArrowUpRight className="h-4 w-4 text-[#607066] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" /></div><h4 className="font-display text-2xl text-[#193126]">{project.title}</h4><p className="mt-3 max-w-xl text-sm leading-relaxed text-[#607066]">{project.description}</p>{project.outcome && <p className="mt-5 border-l-2 border-[#789582] pl-3 text-xs leading-relaxed text-[#426b56]">{project.outcome}</p>}<div className="mt-6 flex flex-wrap gap-2">{project.tech.slice(0, 4).map((tech) => <span key={tech} className="border border-[#193126]/15 px-2 py-1 font-mono text-[10px] text-[#526358]">{tech}</span>)}</div></div></motion.button>)}</div></div>;
 }
-
-export default function Projects({ onSelect }: Props) {
-  return (
-    <section id="proyectos" className="relative max-w-6xl mx-auto px-6 py-24 scroll-mt-16">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.5 }}
-        className="mb-16"
-      >
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-1 h-6 bg-gradient-to-b from-emerald-400 to-emerald-600 rounded-full" />
-          <span className="text-xs font-mono text-emerald-400 tracking-widest uppercase">
-            Trabajo reciente
-          </span>
-        </div>
-        <h2 className="section-heading mb-3">
-          Proyectos Destacados
-        </h2>
-        <p className="section-sub">
-          Una colección curada de sistemas de software que resuelven problemas
-          del mundo real, construidos con precisión técnica y diseño centrado en
-          el usuario.
-        </p>
-      </motion.div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {PROJECTS_DATA.map((project, i) => (
-          <motion.div
-            key={project.id}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ delay: i * 0.1, duration: 0.5 }}
-            onClick={() => onSelect(project)}
-            className={`${project.gridSpan} group relative rounded-2xl border border-zinc-800/60 bg-zinc-900/20 hover:bg-zinc-900/40 hover:border-zinc-700 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col justify-between`}
-          >
-            <div className="relative aspect-video md:aspect-auto md:flex-grow overflow-hidden h-48 md:h-64">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:scale-110 group-hover:opacity-90 transition-all duration-700"
-                loading="lazy"
-              />
-              <div className={`absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-60`} />
-              <div className={`absolute inset-0 bg-gradient-to-b ${project.color} opacity-20 group-hover:opacity-40 transition-opacity duration-500`} />
-            </div>
-
-            <div className="p-6 flex flex-col justify-between relative">
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-mono text-emerald-400 tracking-wider uppercase">
-                    {project.category}
-                  </span>
-                  <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-emerald-400 transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-zinc-400 text-sm leading-relaxed mb-4 line-clamp-2">
-                  {project.description}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5 pt-2">
-                {project.tech.slice(0, 4).map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-0.5 rounded-md bg-zinc-950 border border-zinc-800 font-mono text-[10px] text-zinc-400"
-                  >
-                    {tech}
-                  </span>
-                ))}
-                {project.tech.length > 4 && (
-                  <span className="px-2 py-0.5 rounded-md bg-zinc-950 border border-zinc-900 font-mono text-[10px] text-zinc-500">
-                    +{project.tech.length - 4}
-                  </span>
-                )}
-              </div>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-      </section>
-  );
-}
+export default function Projects({ onSelect }: Props) { return <section id="proyectos" className="mx-auto max-w-7xl scroll-mt-16 px-6 py-28 lg:px-10"><div className="mb-20 grid gap-6 md:grid-cols-2"><div><p className="mb-4 font-mono text-[10px] uppercase tracking-[.18em] text-[#547763]">Trabajo seleccionado</p><h2 className="section-heading">Productos con una razón de existir.</h2></div><p className="self-end text-lg leading-relaxed text-[#607066]">No son ejercicios aislados: son herramientas creadas para hacer más claro el trabajo de las personas y las empresas.</p></div><Group professional onSelect={onSelect} /><Group professional={false} onSelect={onSelect} /></section>; }

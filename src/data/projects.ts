@@ -2,63 +2,86 @@ import type { Project } from "../types";
 
 export const PROJECTS_DATA: Project[] = [
   {
-    id: "polyapp",
-    title: "PolyApp",
+    id: "aplicacion-movil-empresarial",
+    title: "Aplicación Móvil Empresarial",
     category: "Aplicación Móvil — Kotlin",
-    description: "App móvil para la gestión interna de procesos en Polybags Perú, desarrollada en Kotlin.",
-    longDescription: "Aplicación Android nativa en Kotlin para optimizar la gestión interna de la empresa. Permite registrar y dar seguimiento a incidencias, consultar datos operativos en tiempo real y agilizar la comunicación entre áreas. Diseñada con una interfaz simple y funcional pensada para usuarios de planta.",
-    image: "https://picsum.photos/seed/polyapp/800/600",
+    kind: "professional",
+    description: "Aplicación Android para digitalizar la gestión interna y agilizar la operación de usuarios en planta.",
+    longDescription: "Aplicación Android nativa desarrollada para optimizar procesos internos de una empresa industrial. Permite registrar y dar seguimiento a incidencias, consultar información operativa y mejorar la comunicación entre áreas. La interfaz se diseñó para ser directa, rápida y práctica en un contexto de operación en planta.",
     tech: ["Kotlin", "Android Studio", "MySQL"],
     links: {},
     gridSpan: "md:col-span-1 md:row-span-1",
-    color: "from-violet-500/10 to-purple-500/10"
+    accent: "violet", visual: "mobile", outcome: "Operación interna desde una experiencia móvil simple",
+  },
+  {
+    id: "motor-flujos-trabajo",
+    title: "Sistema de Flujos de Trabajo",
+    category: "Sistema Empresarial — Java",
+    kind: "professional",
+    description: "Motor configurable para modelar etapas, transiciones, formularios y notificaciones de procesos internos.",
+    longDescription: "Motor genérico de flujos de trabajo para que la empresa pueda configurar procesos sin desarrollar una solución desde cero para cada caso. Permite definir etapas, transiciones, responsables, formularios y notificaciones. Por ejemplo, un reclamo puede recorrer diferentes rutas según su origen, el área a la que se deriva o las decisiones tomadas durante su atención. Este enfoque estandariza procesos, da trazabilidad y facilita adaptar nuevas reglas operativas.",
+    tech: ["Java", "JSF", "PrimeFaces", "MySQL"], links: {}, gridSpan: "md:col-span-1", accent: "emerald", visual: "workflow", outcome: "Procesos configurables, trazables y adaptables",
   },
   {
     id: "socialcode",
     title: "SocialCode",
     category: "Red Social — Fullstack",
+    kind: "personal",
     description: "Red social inspirada en X (Twitter) desarrollada con Laravel, React e Inertia.",
     longDescription: "Aplicación web que permite a los usuarios crear publicaciones, comentar, dar likes, editar perfiles y chatear en tiempo real. Construida con Laravel en el backend, React con Inertia.js en el frontend y MySQL como base de datos. Incluye autenticación, sistema de roles y notificaciones en tiempo real.",
-    image: "https://picsum.photos/seed/socialcode/800/600",
     tech: ["Laravel", "React", "Inertia", "MySQL", "Tailwind CSS"],
     links: { github: "https://github.com/DannerVelaF/SocialCode" },
     gridSpan: "md:col-span-2 md:row-span-1",
-    color: "from-sky-500/10 to-blue-500/10"
+    accent: "sky", visual: "social"
   },
   {
     id: "sistema-costos",
     title: "Sistema de Costos de Producción",
     category: "Sistema Empresarial — Java",
+    kind: "professional",
     description: "Módulo de costeo de materias primas para Polybags con Java, JSF y PrimeFaces.",
     longDescription: "Sistema integral de costeo desarrollado para Polybags Perú que automatiza el cálculo de costos de producción. Incluye importación de datos contables desde Excel, configuración dinámica de CIF (Costos Indirectos de Fabricación) por áreas y máquinas, y generación de reportes ejecutivos y operativos con visualización en tableros interactivos. Tecnologías: Java 8, JSF, PrimeFaces, MySQL, JasperReports.",
-    image: "https://picsum.photos/seed/costos-polybags/800/600",
     tech: ["Java", "JSF", "PrimeFaces", "MySQL", "JasperReports"],
     links: {},
     gridSpan: "md:col-span-1 md:row-span-1",
-    color: "from-amber-500/10 to-orange-500/10"
+    accent: "amber", visual: "costs", outcome: "Costeo y reportes operativos centralizados"
+  },
+  {
+    id: "dashboards-operativos",
+    title: "Dashboards Operativos",
+    category: "Business Intelligence — Power BI",
+    kind: "professional",
+    description: "Dashboards para centralizar indicadores operativos y facilitar el seguimiento de información clave del negocio.",
+    longDescription: "Desarrollo de distintos dashboards en Power BI para transformar datos operativos en información clara y accionable. Los reportes permiten consultar indicadores de áreas como compras, inventarios y operaciones, identificar variaciones y dar seguimiento a métricas relevantes sin depender de reportes manuales dispersos. Cada tablero se adapta a las necesidades de consulta de los equipos responsables.",
+    tech: ["Power BI", "Excel", "MySQL"],
+    links: {},
+    gridSpan: "md:col-span-1 md:row-span-1",
+    accent: "sky",
+    visual: "analytics",
+    outcome: "Indicadores centralizados para un seguimiento más ágil",
   },
   {
     id: "analisis-ventas",
     title: "Análisis de Ventas",
     category: "Data Analytics — Python + Power BI",
+    kind: "personal",
     description: "Proyecto de análisis de ventas con Python y Power BI para visualización de datos comerciales.",
     longDescription: "Proyecto de inteligencia de negocios que integra Python para el procesamiento y limpieza de datos con Power BI para la visualización interactiva. Incluye dashboards de ventas por producto, región y período, análisis de tendencias, detección de patrones estacionales y KPIs clave para la toma de decisiones comerciales.",
-    image: "https://picsum.photos/seed/analisis-ventas/800/600",
     tech: ["Python", "Power BI", "Pandas", "Excel"],
     links: { github: "https://github.com/DannerVelaF/Analisis_Ventas" },
     gridSpan: "md:col-span-1 md:row-span-1",
-    color: "from-yellow-500/10 to-amber-500/10"
+    accent: "amber", visual: "analytics"
   },
   {
     id: "analisis-dengue",
     title: "Análisis Dengue Perú",
     category: "Data Science — Python",
+    kind: "personal",
     description: "Análisis exploratorio de datos históricos de dengue en Perú con visualizaciones interactivas.",
     longDescription: "Proyecto que explora y analiza datos históricos de casos de dengue en Perú utilizando Python. A través de visualizaciones interactivas y análisis estadístico, se identifican tendencias por año, departamento, edad y género. Incluye mapas de calor, gráficos de evolución temporal y modelos predictivos básicos para comprender el impacto de la enfermedad.",
-    image: "https://picsum.photos/seed/dengue-peru/800/600",
     tech: ["Python", "Pandas", "Matplotlib", "Seaborn", "Jupyter"],
     links: { github: "https://github.com/DannerVelaF/Analisis_Dengue_Peru" },
     gridSpan: "md:col-span-1 md:row-span-1",
-    color: "from-rose-500/10 to-red-500/10"
+    accent: "rose", visual: "health"
   }
 ];

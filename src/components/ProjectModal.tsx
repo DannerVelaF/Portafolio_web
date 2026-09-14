@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { X, GithubLogo, ArrowUpRight } from "@phosphor-icons/react";
 import type { Project } from "../types";
+import ProjectVisual from "./ProjectVisual";
 
 interface Props {
   project: Project | null;
@@ -55,7 +56,7 @@ export default function ProjectModal({ project, onClose }: Props) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-zinc-950/90 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#193126]/70 p-4 backdrop-blur-md"
         >
           <motion.div
             ref={modalRef}
@@ -68,11 +69,11 @@ export default function ProjectModal({ project, onClose }: Props) {
             role="dialog"
             aria-modal="true"
             aria-label={`Detalles del proyecto ${project.title}`}
-            className="relative w-full max-w-2xl rounded-2xl border border-zinc-800 bg-zinc-900 p-6 md:p-8 shadow-2xl overflow-hidden max-h-[90dvh] overflow-y-auto"
+            className="relative w-full max-w-2xl overflow-hidden border border-[#193126]/15 bg-[#f8f5ee] p-6 text-[#193126] shadow-2xl md:p-8 max-h-[90dvh] overflow-y-auto"
           >
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-950 border border-zinc-800 hover:border-emerald-500/40 text-zinc-400 hover:text-emerald-400 active:scale-90 transition-all flex items-center justify-center cursor-pointer"
+              className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-[#193126]/15 bg-[#f4f1e9] text-[#526358] transition-all hover:text-[#193126]"
               aria-label="Cerrar modal"
             >
               <X className="w-4 h-4" />
@@ -80,40 +81,41 @@ export default function ProjectModal({ project, onClose }: Props) {
 
             <div className="space-y-6">
               <div>
-                <span className="text-[11px] font-mono text-emerald-400 tracking-wider uppercase">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#547763]">
                   {project.category}
                 </span>
-                <h3 className="text-2xl md:text-3xl font-semibold text-white mt-1">
+                <h3 className="font-display mt-1 text-3xl text-[#193126] md:text-4xl">
                   {project.title}
                 </h3>
               </div>
 
-              <div className="aspect-video w-full rounded-xl overflow-hidden bg-zinc-950">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover opacity-80"
-                />
+              <div className="overflow-hidden border border-[#193126]/15">
+                <ProjectVisual project={project} large />
               </div>
 
               <div className="space-y-4">
-                <h4 className="font-mono text-xs text-zinc-400 uppercase tracking-widest">
+                <h4 className="font-mono text-xs uppercase tracking-widest text-[#607066]">
                   SOBRE EL PROYECTO
                 </h4>
-                <p className="text-zinc-300 text-sm leading-relaxed">
+                <p className="text-sm leading-relaxed text-[#526358]">
                   {project.longDescription}
                 </p>
+                {project.outcome && (
+                  <p className="border-l-2 border-[#789582] pl-3 text-sm leading-relaxed text-[#426b56]">
+                    {project.outcome}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-3">
-                <h4 className="font-mono text-xs text-zinc-400 uppercase tracking-widest">
+                <h4 className="font-mono text-xs uppercase tracking-widest text-[#607066]">
                   STACK TECNOLÓGICO
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {project.tech.map((tech) => (
                     <span
                       key={tech}
-                      className="px-3 py-1 rounded-md bg-zinc-950 border border-zinc-800 font-mono text-xs text-zinc-300"
+                      className="border border-[#193126]/15 px-3 py-1 font-mono text-xs text-[#526358]"
                     >
                       {tech}
                     </span>
